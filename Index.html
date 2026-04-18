@@ -1,0 +1,387 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. عصام جابر علي | استشاري أول الطب النفسي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo for Arabic, Poppins for English -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Tailwind Configuration for Custom Colors (Based on the Logo) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandNavy: '#175080', /* أزرق داكن مستوحى من اللوجو */
+                        brandTeal: '#2b8f94', /* أخضر مائي/تيل مستوحى من اللوجو */
+                        brandLight: '#f0f7f9'
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <style>
+        /* CSS for Bilingual Support */
+        body[dir="rtl"] { font-family: 'Cairo', sans-serif; }
+        body[dir="ltr"] { font-family: 'Poppins', sans-serif; }
+        
+        body[dir="rtl"] .lang-en { display: none; }
+        body[dir="ltr"] .lang-ar { display: none; }
+
+
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
+
+        /* Custom Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+        }
+        
+        .floating-wa {
+            animation: bounce-slight 2s infinite ease-in-out;
+        }
+
+
+        @keyframes bounce-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 transition-all duration-300">
+
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 glass-card border-b-4 border-brandTeal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Name -->
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-brain text-brandTeal text-3xl"></i>
+                    <div>
+                        <h1 class="font-bold text-xl text-brandNavy lang-ar">د. عصام جابر علي</h1>
+                        <h1 class="font-bold text-xl text-brandNavy lang-en">Dr. Essam Gaber Ali</h1>
+                        <p class="text-xs text-brandTeal font-semibold lang-ar">استشاري أول الطب النفسي</p>
+                        <p class="text-xs text-brandTeal font-semibold lang-en">Senior Psychiatry Consultant</p>
+                    </div>
+                </div>
+                
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="bg-brandNavy hover:bg-brandTeal text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="lang-text">English</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 md:pt-40 md:pb-24 bg-brandLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center gap-12">
+            <!-- Text Content -->
+            <div class="flex-1 text-center md:text-start">
+                <h2 class="text-4xl md:text-5xl font-bold text-brandNavy mb-4 lang-ar">مرحباً، أنا د. عصام جابر</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-brandNavy mb-4 lang-en">Hello, I'm Dr. Essam Gaber</h2>
+                
+                <h3 class="text-2xl text-brandTeal font-bold mb-6 lang-ar">استشاري أول الطب النفسي</h3>
+                <h3 class="text-2xl text-brandTeal font-bold mb-6 lang-en">Senior Consultant in Psychiatry</h3>
+                
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed lang-ar">
+                    أكثر من 15 عاماً من الخبرة في مجال الصحة النفسية، متخصص في العلاج المعرفي السلوكي، والعلاج النفسي الموجز لمختلف الفئات العمرية. أسعى دائماً لتقديم رعاية نفسية متكاملة تدعم جودة حياة المريض.
+                </p>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed lang-en">
+                    Over 15 years of experience in mental health, specializing in Cognitive Behavioral Therapy and Brief Psychotherapy for all age groups. Dedicated to providing comprehensive psychiatric care to enhance patients' quality of life.
+                </p>
+                
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="https://wa.me/2001223695863?text=" target="_blank" class="bg-brandTeal hover:bg-brandNavy text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span class="lang-ar">احجز موعدك الآن</span>
+                        <span class="lang-en">Book an Appointment</span>
+                    </a>
+                    <a href="#contact" class="border-2 border-brandNavy text-brandNavy hover:bg-brandNavy hover:text-white px-8 py-3 rounded-full font-bold transition-all">
+                        <span class="lang-ar">طرق التواصل</span>
+                        <span class="lang-en">Contact Methods</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Personal Photo -->
+            <div class="flex-shrink-0 relative">
+                <!-- Decorative background blob -->
+                <div class="absolute inset-0 bg-brandTeal rounded-full opacity-20 blur-2xl transform scale-110"></div>
+                <img src="https://i.postimg.cc/9X7Pyc10/c93f52cd-51da-4333-baf5-3920d18a042c.png" alt="د. عصام جابر علي" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-8 border-white shadow-2xl relative z-10">
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Qualifications & Experience Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Qualifications -->
+                <div>
+                    <h3 class="text-3xl font-bold text-brandNavy mb-8 border-b-4 border-brandTeal inline-block pb-2 lang-ar">المؤهلات العلمية</h3>
+                    <h3 class="text-3xl font-bold text-brandNavy mb-8 border-b-4 border-brandTeal inline-block pb-2 lang-en">Academic Qualifications</h3>
+                    
+                    <div class="space-y-6 relative border-s-4 border-brandLight px-6">
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-brandTeal rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">دكتوراه في الطب النفسي (MD)</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">MD Degree in Psychiatry</h4>
+                            <p class="text-brandTeal font-semibold">2014</p>
+                            <p class="text-gray-500 lang-ar">جامعة قناة السويس</p>
+                            <p class="text-gray-500 lang-en">Suez Canal University</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-brandNavy rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">ماجستير الأمراض العصبية والنفسية</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">Masters Degree in Neuropsychiatry</h4>
+                            <p class="text-brandTeal font-semibold">2006</p>
+                            <p class="text-gray-500 lang-ar">جامعة قناة السويس</p>
+                            <p class="text-gray-500 lang-en">Suez Canal University</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-gray-300 rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">بكالوريوس الطب والجراحة (MBBCH)</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">Bachelor of Medicine & Surgery (MBBCH)</h4>
+                            <p class="text-brandTeal font-semibold">1999</p>
+                            <p class="text-gray-500 lang-ar">جامعة قناة السويس</p>
+                            <p class="text-gray-500 lang-en">Suez Canal University</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Experience -->
+                <div>
+                    <h3 class="text-3xl font-bold text-brandNavy mb-8 border-b-4 border-brandTeal inline-block pb-2 lang-ar">الخبرات المهنية</h3>
+                    <h3 class="text-3xl font-bold text-brandNavy mb-8 border-b-4 border-brandTeal inline-block pb-2 lang-en">Professional Experience</h3>
+                    
+                    <div class="space-y-6 relative border-s-4 border-brandLight px-6">
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-brandTeal rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">استشاري الطب النفسي</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">Psychiatry Consultant</h4>
+                            <p class="text-brandTeal font-semibold">2015 - 2018</p>
+                            <p class="text-gray-600 lang-ar">عيادة الإسماعيلية للطب النفسي. تقديم الخدمات النفسية الشاملة والإشراف على فريق متعدد التخصصات.</p>
+                            <p class="text-gray-600 lang-en">Ismailia Psychiatry Clinic. Managing outpatient cases and leading a multidisciplinary team.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-brandNavy rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">أخصائي ورئيس قسم الطب النفسي</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">Specialist & Head of Psychiatry Dept.</h4>
+                            <p class="text-brandTeal font-semibold">2010 - 2014</p>
+                            <p class="text-gray-600 lang-ar">مستشفى الإسماعيلية العسكري.</p>
+                            <p class="text-gray-600 lang-en">Ismailia Military Hospital.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative">
+                            <div class="absolute w-4 h-4 bg-gray-300 rounded-full -left-[34px] top-1"></div>
+                            <h4 class="text-xl font-bold text-gray-800 lang-ar">أخصائي الطب النفسي</h4>
+                            <h4 class="text-xl font-bold text-gray-800 lang-en">Psychiatry Specialist</h4>
+                            <p class="text-brandTeal font-semibold">2003 - 2009</p>
+                            <p class="text-gray-600 lang-ar">مستشفى السويس العام، مستشفى جامعة قناة السويس، ومستشفى العريش العام.</p>
+                            <p class="text-gray-600 lang-en">Suez General, SCU Hospital, and Al-Arish General Hospital.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills & Training Section -->
+    <section class="py-16 bg-brandLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold text-brandNavy mb-12 border-b-4 border-brandTeal inline-block pb-2 lang-ar">المهارات والتدريب</h3>
+            <h3 class="text-3xl font-bold text-brandNavy mb-12 border-b-4 border-brandTeal inline-block pb-2 lang-en">Skills & Training</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandTeal hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-brain text-4xl text-brandNavy mb-4"></i>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-ar">العلاج المعرفي السلوكي (CBT)</h4>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-en">Cognitive Behavioral Therapy (CBT)</h4>
+                    <span class="bg-teal-100 text-brandTeal px-3 py-1 rounded-full text-sm font-bold lang-ar">خبير</span>
+                    <span class="bg-teal-100 text-brandTeal px-3 py-1 rounded-full text-sm font-bold lang-en">Expert</span>
+                </div>
+                <!-- Skill 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandNavy hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-bolt text-4xl text-brandTeal mb-4"></i>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-ar">العلاج بالصدمات الكهربائية (ECT)</h4>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-en">Electroconvulsive Therapy (ECT)</h4>
+                    <span class="bg-blue-100 text-brandNavy px-3 py-1 rounded-full text-sm font-bold lang-ar">خبير</span>
+                    <span class="bg-blue-100 text-brandNavy px-3 py-1 rounded-full text-sm font-bold lang-en">Expert</span>
+                </div>
+                <!-- Skill 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandTeal hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-comments text-4xl text-brandNavy mb-4"></i>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-ar">العلاج النفسي الموجز</h4>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 lang-en">Brief Psychotherapy</h4>
+                    <span class="bg-teal-100 text-brandTeal px-3 py-1 rounded-full text-sm font-bold lang-ar">خبير</span>
+                    <span class="bg-teal-100 text-brandTeal px-3 py-1 rounded-full text-sm font-bold lang-en">Expert</span>
+                </div>
+            </div>
+            
+            <!-- Additional Training -->
+            <p class="mt-8 text-gray-600 max-w-3xl mx-auto lang-ar">
+                حاصل على تدريبات معتمدة في الجودة وإدارة المستشفيات، الطب المبني على الأدلة في اضطرابات المزاج، والتعامل مع حالات العنف المبني على النوع الاجتماعي.
+            </p>
+            <p class="mt-8 text-gray-600 max-w-3xl mx-auto lang-en">
+                Certified training in Hospital Quality Management, Evidence-Based Medicine in Mood Disorders, and Clinical Management of Gender-Based Violence Survivors.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Social & Contact Links -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold text-brandNavy mb-12 border-b-4 border-brandTeal inline-block pb-2 lang-ar">تواصل معي</h3>
+            <h3 class="text-3xl font-bold text-brandNavy mb-12 border-b-4 border-brandTeal inline-block pb-2 lang-en">Connect With Me</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Website -->
+                <a href="https://essamclinic-emhcp4u6.manus.space" target="_blank" class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl hover:bg-brandLight border border-gray-200 transition-colors group">
+                    <div class="w-14 h-14 bg-brandNavy text-white rounded-full flex items-center justify-center text-2xl group-hover:bg-brandTeal transition-colors">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="text-start">
+                        <h4 class="font-bold text-gray-800 lang-ar">الموقع الرسمي للعيادة</h4>
+                        <h4 class="font-bold text-gray-800 lang-en">Official Clinic Website</h4>
+                        <p class="text-sm text-gray-500">essamclinic-emhcp4u6.manus.space</p>
+                    </div>
+                </a>
+
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61585193336300" target="_blank" class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl hover:bg-brandLight border border-gray-200 transition-colors group">
+                    <div class="w-14 h-14 bg-[#1877F2] text-white rounded-full flex items-center justify-center text-2xl group-hover:bg-brandNavy transition-colors">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div class="text-start">
+                        <h4 class="font-bold text-gray-800 lang-ar">صفحة الفيسبوك</h4>
+                        <h4 class="font-bold text-gray-800 lang-en">Facebook Page</h4>
+                        <p class="text-sm text-gray-500 lang-ar">تابع أحدث النصائح النفسية</p>
+                        <p class="text-sm text-gray-500 lang-en">Follow for mental health tips</p>
+                    </div>
+                </a>
+
+
+                <!-- WhatsApp Channel -->
+                <a href="https://whatsapp.com/channel/0029VbC7Zu3BA1exIsx8ne2x" target="_blank" class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl hover:bg-brandLight border border-gray-200 transition-colors group">
+                    <div class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl group-hover:bg-brandTeal transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-start">
+                        <h4 class="font-bold text-gray-800 lang-ar">قناة الواتساب</h4>
+                        <h4 class="font-bold text-gray-800 lang-en">WhatsApp Channel</h4>
+                        <p class="text-sm text-gray-500 lang-ar">اشترك ليصلك كل جديد</p>
+                        <p class="text-sm text-gray-500 lang-en">Subscribe for updates</p>
+                    </div>
+                </a>
+
+
+                <!-- Messenger Group -->
+                <a href="https://m.me/ch/AbYT0LRcLesOfQsg/?send_source=cm%3Acopy_invite_link" target="_blank" class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl hover:bg-brandLight border border-gray-200 transition-colors group">
+                    <div class="w-14 h-14 bg-[#0084FF] text-white rounded-full flex items-center justify-center text-2xl group-hover:bg-brandNavy transition-colors">
+                        <i class="fa-brands fa-facebook-messenger"></i>
+                    </div>
+                    <div class="text-start">
+                        <h4 class="font-bold text-gray-800 lang-ar">جروب الماسنجر</h4>
+                        <h4 class="font-bold text-gray-800 lang-en">Messenger Group</h4>
+                        <p class="text-sm text-gray-500 lang-ar">انضم لمجتمعنا</p>
+                        <p class="text-sm text-gray-500 lang-en">Join our community</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-200 flex flex-wrap justify-center gap-8">
+                <div class="flex items-center gap-2 text-gray-600">
+                    <i class="fa-solid fa-phone text-brandTeal"></i>
+                    <span dir="ltr">01223695863</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-600">
+                    <i class="fa-solid fa-envelope text-brandTeal"></i>
+                    <span>thewisdomguy00@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-600">
+                    <i class="fa-solid fa-location-dot text-brandTeal"></i>
+                    <span class="lang-ar">الإسماعيلية، حي السلام، شارع الصالحين</span>
+                    <span class="lang-en">Assalam, Assaleheen st., Ismailia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-brandNavy text-white py-6 text-center">
+        <p class="lang-ar">&copy; 2024 د. عصام جابر علي. جميع الحقوق محفوظة.</p>
+        <p class="lang-en">&copy; 2024 Dr. Essam Gaber Ali. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2001223695863?text=" target="_blank" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-[#1ebd5a] transition-colors z-50 floating-wa" title="تواصل عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+
+    <!-- JavaScript for Language Toggle -->
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('dir');
+            const langBtnText = document.getElementById('lang-text');
+
+
+            if (currentLang === 'rtl') {
+                // Switch to English
+                body.setAttribute('dir', 'ltr');
+                body.setAttribute('lang', 'en');
+                langBtnText.innerText = 'عربي';
+            } else {
+                // Switch to Arabic
+                body.setAttribute('dir', 'rtl');
+                body.setAttribute('lang', 'ar');
+                langBtnText.innerText = 'English';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+```
